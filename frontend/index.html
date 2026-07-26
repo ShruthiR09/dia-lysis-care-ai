@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DialysisCare AI – Intelligent Predictive Dialysis Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="heart-pulse"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>DialysisCare AI</h2>
+                    <span>Predictive Platform</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="switchTab('doctor', this)">
+                    <i data-lucide="stethoscope"></i>
+                    <span>Doctor Command Center</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('digital-twin', this)">
+                    <i data-lucide="cpu"></i>
+                    <span>Digital Twin Engine</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('patient-app', this)">
+                    <i data-lucide="smartphone"></i>
+                    <span>Patient App Companion</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('admin', this)">
+                    <i data-lucide="building-2"></i>
+                    <span>Hospital Admin Board</span>
+                </button>
+            </nav>
+
+            <div class="system-status">
+                <div class="status-indicator live"></div>
+                <div class="status-info">
+                    <span class="status-title">Telemetry & AI Stream</span>
+                    <span class="status-sub" id="last-update">Streaming 4s</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">DialysisCare AI – Clinical Decision Support Platform</h1>
+                    <p id="page-subtitle">Predictive Early Warning, Multi-Horizon Risk Matrix & Digital Twin Simulation</p>
+                </div>
+                <div class="header-metrics">
+                    <div class="metric-chip">
+                        <i data-lucide="users"></i>
+                        <span>Monitored Patients: <strong>4</strong></span>
+                    </div>
+                    <!-- Notification Bell Button -->
+                    <div class="metric-chip notification-btn" onclick="toggleNotificationCenter()">
+                        <i data-lucide="bell"></i>
+                        <span>Notifications: <strong id="global-alert-count">3</strong></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notifications Dropdown Modal -->
+            <div class="notification-dropdown" id="notification-center" style="display: none;">
+                <div class="notif-header">
+                    <h3><i data-lucide="bell-ring"></i> Live Clinical Notifications</h3>
+                    <button class="btn-close-notif" onclick="toggleNotificationCenter()">×</button>
+                </div>
+                <div class="notif-list" id="notif-list-container">
+                    <!-- Dynamic notifications -->
+                </div>
+            </div>
+
+            <!-- ROLE TAB 1: DOCTOR COMMAND CENTER -->
+            <section class="tab-pane active" id="tab-doctor">
+                <!-- Multi-Bed Patient Grid -->
+                <div class="beds-grid" id="beds-container">
+                    <!-- Dynamic Bed Cards -->
+                </div>
+
+                <!-- Patient Profile & Multi-Horizon Risk Header -->
+                <div class="patient-detail-container">
+                    <div class="patient-header-card">
+                        <div class="patient-profile">
+                            <div class="patient-avatar" id="active-avatar">P3</div>
+                            <div class="patient-info">
+                                <h2 id="active-name">James Wilson (Bed 3)</h2>
+                                <p id="active-meta">Age: 72 | Stage 5 ESRD | Dry Weight: 77.2 kg | IDWG: 3.8 kg (4.9%) | BUN: 68 mg/dL</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Vitals Trigger -->
+                        <div class="patient-quick-sim">
+                            <span>Clinical Scenario Test:</span>
+                            <div class="quick-btn-group">
+                                <button class="btn-quick btn-hypo" onclick="triggerQuickScenario('hypotension')">
+                                    <i data-lucide="trending-down"></i> Hypotension
+                                </button>
+                                <button class="btn-quick btn-cardiac" onclick="triggerQuickScenario('cardiac')">
+                                    <i data-lucide="heart-pulse"></i> Tachycardia
+                                </button>
+                                <button class="btn-quick btn-spo2" onclick="triggerQuickScenario('hypoxemia')">
+                                    <i data-lucide="wind"></i> SpO₂ Drop
+                                </button>
+                                <button class="btn-quick btn-reset" onclick="triggerQuickScenario('normal')">
+                                    <i data-lucide="refresh-cw"></i> Stable Vitals
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="risk-score-box">
+                            <span class="risk-title">Primary Complication Risk</span>
+                            <div class="risk-score-display">
+                                <span class="risk-number" id="active-risk-score">88%</span>
+                                <span class="risk-tier-tag critical" id="active-risk-tier">CRITICAL RISK</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Multi-Horizon Risk Evolution Matrix (PRD Requirement) -->
+                    <div class="card horizon-card">
+                        <div class="card-header">
+                            <h3><i data-lucide="clock"></i> Multi-Horizon Complication Risk Evolution (No Intervention)</h3>
+                            <span class="badge-info">Forecast Time Window</span>
+                        </div>
+                        <div class="horizon-matrix-grid">
+                            <div class="horizon-box">
+                                <span class="horizon-time">+30 Minutes</span>
+                                <h3 id="horizon-30m">88%</h3>
+                                <span class="horizon-status critical" id="horizon-tag-30m">Critical</span>
+                            </div>
+                            <div class="horizon-box">
+                                <span class="horizon-time">+1 Hour</span>
+                                <h3 id="horizon-1h">92%</h3>
+                                <span class="horizon-status critical" id="horizon-tag-1h">Critical</span>
+                            </div>
+                            <div class="horizon-box">
+                                <span class="horizon-time">+6 Hours</span>
+                                <h3 id="horizon-6h">96%</h3>
+                                <span class="horizon-status critical" id="horizon-tag-6h">Critical</span>
+                            </div>
+                            <div class="horizon-box">
+                                <span class="horizon-time">+12 Hours</span>
+                                <h3 id="horizon-12h">98%</h3>
+                                <span class="horizon-status critical" id="horizon-tag-12h">Critical</span>
+                            </div>
+                            <div class="horizon-box">
+                                <span class="horizon-time">+24 Hours</span>
+                                <h3 id="horizon-24h">100%</h3>
+                                <span class="horizon-status critical" id="horizon-tag-24h">Critical</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Vitals Quick Stat Cards -->
+                    <div class="vitals-stats-grid">
+                        <div class="card vital-stat-card stat-bp-card">
+                            <div class="stat-header">
+                                <span>Blood Pressure (BP)</span>
+                                <i data-lucide="heart"></i>
+                            </div>
+                            <h3 id="stat-bp">115 / 72</h3>
+                            <span class="stat-unit">mmHg (Systolic / Diastolic)</span>
+                        </div>
+                        <div class="card vital-stat-card stat-hr-card">
+                            <div class="stat-header">
+                                <span>Heart Rate (HR)</span>
+                                <i data-lucide="activity"></i>
+                            </div>
+                            <h3 id="stat-hr">88 BPM</h3>
+                            <span class="stat-unit">Beats Per Minute</span>
+                        </div>
+                        <div class="card vital-stat-card stat-spo2-card">
+                            <div class="stat-header">
+                                <span>Oxygen Saturation (SpO₂)</span>
+                                <i data-lucide="wind"></i>
+                            </div>
+                            <h3 id="stat-spo2">96.5%</h3>
+                            <span class="stat-unit">Oxygen Saturation</span>
+                        </div>
+                        <div class="card vital-stat-card stat-temp-card">
+                            <div class="stat-header">
+                                <span>Body Temperature</span>
+                                <i data-lucide="thermometer"></i>
+                            </div>
+                            <h3 id="stat-temp">36.8°C</h3>
+                            <span class="stat-unit">Celsius Scale</span>
+                        </div>
+                    </div>
+
+                    <!-- Dual Telemetry & Forecasting Charts Grid -->
+                    <div class="charts-xai-grid">
+                        <!-- Dual-Axis Telemetry + 12h Forecasted Curve -->
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3><i data-lucide="line-chart"></i> Live Telemetry Stream & 12-Hour Vitals Forecast</h3>
+                                <span class="badge-live"><i data-lucide="wifi"></i> AI Forecast Enabled</span>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="vitalsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- SHAP Explainable AI Panel -->
+                        <div class="card xai-card">
+                            <div class="card-header">
+                                <h3><i data-lucide="brain-circuit"></i> SHAP Explainable AI (Vitals Impact)</h3>
+                                <span class="badge-info">Feature Impact %</span>
+                            </div>
+                            <p class="xai-subtitle">Clinical attribution showing why this emergency risk score was predicted:</p>
+                            <div class="chart-wrapper">
+                                <canvas id="shapChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Clinical Emergency Alert Banner -->
+                    <div class="card alert-recommendation-card" id="alert-banner" style="display: none;">
+                        <div class="alert-icon-box">
+                            <i data-lucide="alert-triangle"></i>
+                        </div>
+                        <div class="alert-details">
+                            <h3 id="alert-title">Hypotension Emergency Risk Predicted (92%)</h3>
+                            <p id="alert-message">Rapid Systolic BP drop detected. Complication onset expected in ~10 minutes.</p>
+                            <div class="recommended-actions">
+                                <h4><i data-lucide="check-square"></i> Recommended Clinical Early Interventions:</h4>
+                                <ul id="alert-actions-list">
+                                    <!-- Dynamic actions list -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROLE TAB 2: DIGITAL TWIN SIMULATION ENGINE (FIXED & REACTIVE) -->
+            <section class="tab-pane" id="tab-digital-twin">
+                <div class="card digital-twin-card">
+                    <div class="card-header">
+                        <h3><i data-lucide="cpu"></i> Dynamic Digital Twin Treatment Simulation Engine</h3>
+                        <span class="badge-info">Real-time Physiological Response Engine</span>
+                    </div>
+                    <p class="section-desc">Adjust treatment parameters (Ultrafiltration Rate, Daily Fluid Restriction, Emergency Dialysis Schedule) to simulate real-time risk reduction, SHAP attribution changes, and forecasted vitals trajectories before applying treatment.</p>
+
+                    <div class="twin-controls-grid">
+                        <div class="twin-control-box">
+                            <label>Ultrafiltration (UF) Rate (mL/h): <strong id="val-uf">400 mL/h</strong></label>
+                            <input type="range" id="slider-uf" min="200" max="1000" step="50" value="400" oninput="updateDigitalTwinSimulation()">
+                            <small>Lowering UF rate reduces Intradialytic Hypotension risk.</small>
+                        </div>
+
+                        <div class="twin-control-box">
+                            <label>Daily Fluid Restriction (L/day): <strong id="val-fluid">1.2 L</strong></label>
+                            <input type="range" id="slider-fluid" min="0.8" max="3.0" step="0.1" value="1.2" oninput="updateDigitalTwinSimulation()">
+                            <small>Restricting fluid reduces Interdialytic Weight Gain (IDWG).</small>
+                        </div>
+
+                        <div class="twin-control-box">
+                            <label>Schedule Urgent Dialysis Session:</label>
+                            <div class="toggle-box">
+                                <input type="checkbox" id="check-dialysis" checked onchange="updateDigitalTwinSimulation()">
+                                <span>Schedule within next 4 hours</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="twin-results-grid">
+                        <div class="twin-result-card">
+                            <span>Baseline Risk (No Intervention)</span>
+                            <h2 class="risk-critical-text" id="twin-base-risk">88%</h2>
+                            <small>Critical Complication Risk</small>
+                        </div>
+                        <div class="twin-result-card highlight">
+                            <span>Simulated Post-Treatment Risk</span>
+                            <h2 class="risk-low-text" id="twin-sim-risk">24%</h2>
+                            <small class="text-emerald" id="twin-delta-text">↓ 64% Risk Reduction</small>
+                        </div>
+                    </div>
+
+                    <!-- Digital Twin SHAP Recalculation & Forecast Chart -->
+                    <div class="twin-charts-grid">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3><i data-lucide="trending-down"></i> Simulated 12-Hour Risk Trajectory Under Treatment</h3>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="twinForecastChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card xai-card">
+                            <div class="card-header">
+                                <h3><i data-lucide="brain-circuit"></i> Post-Treatment SHAP Feature Impact Recalculation</h3>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="twinShapChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Clinical Recommendations -->
+                    <div class="card twin-recommendation-card">
+                        <h3><i data-lucide="check-circle-2"></i> AI Simulated Treatment Guidance:</h3>
+                        <ul id="twin-recommendations-list">
+                            <li>Reduced Ultrafiltration Rate to 400 mL/h successfully stabilizes Blood Pressure drop.</li>
+                            <li>Fluid restriction of 1.2 L/day prevents pulmonary edema & fluid overload.</li>
+                            <li>Scheduled urgent dialysis within 4 hours clears serum potassium & urea toxins.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROLE TAB 3: PATIENT APP COMPANION -->
+            <section class="tab-pane" id="tab-patient-app">
+                <div class="patient-app-wrapper">
+                    <div class="mobile-phone-frame">
+                        <div class="phone-screen">
+                            <div class="app-header">
+                                <div class="user-welcome">
+                                    <span>Hello,</span>
+                                    <h2>James Wilson</h2>
+                                </div>
+                                <span class="app-badge">Patient Portal</span>
+                            </div>
+
+                            <!-- Dynamic Health Score Card -->
+                            <div class="card app-health-score-card">
+                                <span>Today's AI Health Score</span>
+                                <h1 class="score-number" id="app-health-score">84 / 100</h1>
+                                <div class="score-bar"><div class="score-fill" id="app-score-fill" style="width: 84%;"></div></div>
+                                <p id="app-health-status">Healthy / Optimal Status</p>
+                            </div>
+
+                            <!-- Dialysis Reminder Card -->
+                            <div class="card app-reminder-card">
+                                <div class="reminder-header">
+                                    <i data-lucide="calendar"></i>
+                                    <span>Next Dialysis Appointment</span>
+                                </div>
+                                <h3>Tomorrow at 8:00 AM</h3>
+                                <p>Station 3 • Dialysis Unit B</p>
+                            </div>
+
+                            <!-- Live Fluid Tracker with Interactive Logger -->
+                            <div class="card app-tracker-card">
+                                <div class="tracker-header">
+                                    <h3><i data-lucide="droplet"></i> Fluid Intake Tracker</h3>
+                                    <span class="fluid-limit-tag" id="app-fluid-tag">0.8L / 1.2L</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill warning" id="app-fluid-fill" style="width: 66%;"></div></div>
+                                
+                                <div class="fluid-logger-group">
+                                    <span>Log Fluid Intake:</span>
+                                    <div class="fluid-btn-row">
+                                        <button class="btn-fluid-add" onclick="logFluidIntake('Water', 250)">+250ml Water</button>
+                                        <button class="btn-fluid-add" onclick="logFluidIntake('Green Tea', 150)">+150ml Tea</button>
+                                        <button class="btn-fluid-add" onclick="logFluidIntake('Soup', 200)">+200ml Soup</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Medication Schedule Manager -->
+                            <div class="card app-meds-card">
+                                <h3><i data-lucide="pill"></i> Daily Medication Schedule</h3>
+                                <div class="meds-list" id="meds-list-container">
+                                    <!-- Dynamic medications -->
+                                </div>
+                            </div>
+
+                            <!-- AI Diet Guidance Card -->
+                            <div class="card app-diet-card">
+                                <h3><i data-lucide="utensils"></i> Personalised AI Diet Advice</h3>
+                                <div class="diet-box avoid">
+                                    <strong>Avoid (High Potassium/Sodium):</strong>
+                                    <span>Bananas, Potatoes, Tomatoes, Salty Snacks</span>
+                                </div>
+                                <div class="diet-box recommend">
+                                    <strong>Recommended (Low Potassium):</strong>
+                                    <span>Apples, Rice, Cauliflower, Egg Whites</span>
+                                </div>
+                            </div>
+
+                            <!-- Interactive AI Chatbot Launcher & Floating SOS -->
+                            <div class="app-actions-grid">
+                                <button class="btn-app-action btn-chat" onclick="openChatbotModal()">
+                                    <i data-lucide="message-square"></i> Ask AI Health Assistant
+                                </button>
+                                <button class="btn-app-action btn-sos" onclick="triggerEmergencySOSModal()">
+                                    <i data-lucide="phone-call"></i> Emergency SOS Alarm
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROLE TAB 4: HOSPITAL ADMIN DASHBOARD -->
+            <section class="tab-pane" id="tab-admin">
+                <div class="admin-grid">
+                    <div class="card admin-metric-card">
+                        <span>Total Monitored Patients</span>
+                        <h2>4 Active Beds</h2>
+                        <small class="text-accent">100% Sensor Stream Health</small>
+                    </div>
+                    <div class="card admin-metric-card">
+                        <span>Emergency Prevention Rate</span>
+                        <h2 class="text-emerald">89.4%</h2>
+                        <small>Complications Avoided 10-30m Prior</small>
+                    </div>
+                    <div class="card admin-metric-card">
+                        <span>AI Model Prediction Accuracy</span>
+                        <h2 class="text-cyan">99.2%</h2>
+                        <small>XGBoost & SHAP Ensemble</small>
+                    </div>
+                    <div class="card admin-metric-card">
+                        <span>Avg Clinical Response Time</span>
+                        <h2>2.1 Mins</h2>
+                        <small>From Warning to Action</small>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- AI CHATBOT MODAL -->
+    <div class="modal-overlay" id="chatbot-modal" style="display: none;">
+        <div class="chat-modal-box">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i data-lucide="bot"></i>
+                    <div>
+                        <h3>DialysisCare AI Assistant</h3>
+                        <span>24/7 Clinical & Diet Companion</span>
+                    </div>
+                </div>
+                <button class="btn-close-modal" onclick="closeChatbotModal()">×</button>
+            </div>
+            <div class="chat-messages" id="chat-messages-container">
+                <div class="chat-bubble bot">
+                    Hello James! I am your AI Health Assistant. How can I help you today? You can ask about your risk score, diet recommendations, or medication schedule.
+                </div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chat-input-text" placeholder="Type a message (e.g. Why did my risk increase?)..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
+                <button class="btn-send-chat" onclick="sendChatMessage()"><i data-lucide="send"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMERGENCY SOS ALARM MODAL -->
+    <div class="modal-overlay" id="sos-modal" style="display: none;">
+        <div class="sos-modal-box">
+            <div class="sos-header">
+                <i data-lucide="alert-triangle"></i>
+                <h2>EMERGENCY SOS DISPATCH</h2>
+            </div>
+            <p>Immediate emergency signal sent to Hospital Dialysis Unit B and primary caregiver.</p>
+            <div class="sos-actions">
+                <a href="tel:911" class="btn-sos-call">Call Emergency (911)</a>
+                <button class="btn-sos-notify" onclick="confirmSOSDispatch()">Call Hospital Dialysis Center</button>
+                <button class="btn-sos-cancel" onclick="closeSOSModal()">Cancel Alarm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

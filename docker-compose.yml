@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  dialysis-monitoring-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dialysis_ai_platform
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./dialysis.db:/app/dialysis.db
+      - ./models:/app/models
+    restart: always
